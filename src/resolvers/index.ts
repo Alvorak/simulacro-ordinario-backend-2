@@ -59,15 +59,57 @@ export const resolvers = {
             input: { name: string; location: string; cars?: string[] }
         }) => {
             const collection = getDealerCollection();
-            const cars = (args.input.cars ?? []).map((id) => new ObjectId(id));
-            await checkCarExisten(cars);
-
             const nnuevoDealer: DealerT = {
                 ...args.input,
-                cars
+                cars: []
             };
             const insertado = await collection.insertOne(nnuevoDealer);
             return await collection.findOne({ _id: insertado.insertedId });
+
+        },
+        changeDealer: async (_: unknown, args: { id: string, input: { name?: string; location?: string } }) => {
+            const collection = getDealerCollection();
+            const id = new ObjectId(args.id);
+            return await collection.findOneAndUpdate(
+                { _id: id },
+                {
+                    $set: args.input
+                },
+                { returnDocument: "after" }
+            );
+        },
+        addCarToDealer: async (_: unknown, args: { dealerId: string, carId: string }) => {
+            const collection = getDealerCollection();
+            const dealerId = new ObjectId(args.dealerId);
+            const carId = new ObjectId(args.carId);
+
+            await checkCarExisten([carId]);
+            return await collection.findOneAndUpdate(
+                { _id: dealerId },
+                {
+                    $addToSet: { cars: carId }
+                },
+                { returnDocument: "after" }
+            );
+        },
+        deleteCarFromDealer: async (_: unknown, args: { dealerId: string, carId: string }) => {
+            const collection = getDealerCollection();
+            const dealerId = new ObjectId(args.dealerId);
+            const carId = new ObjectId(args.carId);
+
+            return await collection.findOneAndUpdate(
+                { _id: dealerId },
+                {
+                    $pull: { cars: carId }
+                },
+                { returnDocument: "after" }
+            );
+        },
+        deleteDealer: async (_: unknown, args: { id: string }) => {
+            const collection = getDealerCollection();
+            const id = new ObjectId(args.id);
+            const dealer = await collection.findOneAndDelete({ _id: id });
+            return dealer;
         }
     },
     Dealer: {
