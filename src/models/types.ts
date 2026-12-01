@@ -1,33 +1,31 @@
 import type { ObjectId } from "mongodb";
 
-export type CastT = {
-    _id?: ObjectId,
-    name: string,
-    sex: string,
-    roles: string[]
-}
 
-export type CastPatchT = {
-    name?: string,
-    sex?: string,
-    roles?: string[]
-}
-
-export type FilmT = {
-    _id?: ObjectId,
-    name: string,
-    director: string,
-    runtime: number,
+export type CarT = {
+    id?: ObjectId,
+    model: string,
+    brand: string,
     year: number,
-    recordingFormat: string[],
-    cast: CastT[] | ObjectId[] | string[]
+    color: string,
+    price: number
 }
 
-export type FilmPatchT = {
-    name?: string,
-    director?: string,
-    runtime?: number,
+export type CarPatchT = {
+    model?: string,
+    brand?: string,
     year?: number,
-    recordingFormat?: string[],
-    cast?: CastT[] | ObjectId[] | string[]
+    color?: string,
+    price?: number
+}
+
+export type DealerT = {
+    id?: ObjectId,
+    name: string,
+    location: string,
+    cars: ObjectId[] | CarT[]
+}
+
+export type DealerPatchT = {
+    name?: string,
+    location?: string
 }

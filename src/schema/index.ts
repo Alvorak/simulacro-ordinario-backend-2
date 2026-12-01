@@ -1,66 +1,112 @@
 export const typeDefs = `#graphql
+    type Car {
 
-    type Cast {
-        _id: ID!
-        name: String!,
-        sex: String!,
-        roles: [String!]!
-    }
-
-    type Pelicula {
         _id: ID!,
-        name: String!,
-        director: String!,
-        runtime: Int!,
+
+        model: String!,
+
+        brand: String!,
+
         year: Int!,
-        recordingFormat: [String!]!,
-        cast: [Cast!]!
+
+        color: String!,
+
+        price: Float!
+
     }
 
-    input CastInput {
-        name: String!,
-        sex: String!,
-        roles: [String!]!
-    }
 
-    input CastPatchInput {
-        name: String,
-        sex: String,
-        roles: [String!]
-    }
+    input CarInput {
 
-    input PeliculaInput {
-        name: String!,
-        director: String!,
-        runtime: Int!,
+        model: String!,
+
+        brand: String!,
+
         year: Int!,
-        recordingFormat: [String!]!,
-        cast: [ID!]!
+
+        color: String!,
+
+        price: Float!
+
     }
 
-    input PeliculaChangeInput {
-        name: String,
-        director: String,
-        runtime: Int,
+
+    input CarChangeInput {
+
+        model: String,
+
+        brand: String,
+
         year: Int,
-        recordingFormat: [String!],
-        cast: [ID!]
+
+        color: String,
+
+        price: Float
+
     }
+
+
+    type Dealer {
+
+        _id: ID!,
+
+        name: String!,
+
+        location: String!,
+
+        cars: [Car!]!
+
+    }
+
+
+    input DealerInput {
+
+        name: String!,
+
+        location: String!,
+
+        cars: [ID!]
+
+    }
+
+
+    input DealerChangeInput {
+
+        name: String,
+
+        location: String
+
+    }
+
 
     type Query {
-        peliculas: [Pelicula!]!
-        pelicula(id: ID!): Pelicula
-        peliculasPorDirector(director: String!): [Pelicula!]!
-        actores: [Cast!]!
-        actor(id: ID!): Cast
+
+        cars: [Car!]!
+
+        car(id: ID!): Car
+
+        dealers: [Dealer!]!
+
+        dealer(id: ID!): Dealer
+
     }
 
+
     type Mutation {
-        crearPelicula(input: PeliculaInput!): Pelicula!
-        cambiarPelicula(id: ID!, input: PeliculaChangeInput!): Pelicula
-        eliminarPelicula(id: ID!): Pelicula
-        crearActor(input: CastInput!): Cast!
-        cambiarActor(id: ID!, input: CastPatchInput!): Cast
-        eliminarActor(id: ID!): Cast
+
+        createCar(input: CarInput!): Car!
+
+        changeCar(id: ID!, input: CarChangeInput!): Car
+
+        createDealer(input: DealerInput!): Dealer!
+
+        changeDealer(id: ID!, input: DealerChangeInput!): Dealer
+
+        addCarToDealer(dealerId: ID!, carId: ID!): Dealer
+
+        deleteCarFromDealer(dealerId: ID!, carId: ID!): Dealer
+
+        deleteDealer(id: ID!): Dealer
+
     }
 `

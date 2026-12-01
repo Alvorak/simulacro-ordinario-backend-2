@@ -1,32 +1,29 @@
 import { Collection, MongoClient } from "mongodb";
-import type { CastT, FilmT } from "../models/types.js";
+import type { CarT, DealerT } from "../models/types.js";
 
 
-const mongoUri = process.env.MONGODB_URI;
-if (!mongoUri) {
-    throw new Error("Falta configurar MONGODB_URI en el archivo .env");
-}
-
-const client = new MongoClient(mongoUri);
+const client = new MongoClient("mongodb+srv://FrankNFurter:4002@cluster0.2yp6ln1.mongodb.net/");
 
 
-let peliculasCollection: Collection<FilmT>;
-let actoresCollection: Collection<CastT>;
+let carCollection: Collection<CarT>;
+let dealerCollection: Collection<DealerT>;
 
 export const connectDB = async () => {
     await client.connect();
 
-    const db = client.db(process.env.MONGODB_DB || "Vicio");
+    const db = client.db("Vicio");
 
-    peliculasCollection = db.collection<FilmT>("cine2");
-    actoresCollection = db.collection<CastT>("actores2");
+    carCollection = db.collection<CarT>("cars");
+    dealerCollection = db.collection<DealerT>("dealers");
+
 
     console.log("Conectado al Mondongo")
 };
 
-export const getPeliculasCollection = () => {
-    return peliculasCollection
+export const getCarCollection = () => {
+    return carCollection
 }
-export const getActoresCollection = () => {
-    return actoresCollection
+
+export const getDealerCollection = () => {
+    return dealerCollection
 }

@@ -13,7 +13,7 @@ const server = new ApolloServer({
 const startServer = async () => {
 
     await connectDB();
-    const PORT = 3000;
+    const PORT = 4000;
     const { url } = await startStandaloneServer(server, {
         listen: { port: PORT }
     });
